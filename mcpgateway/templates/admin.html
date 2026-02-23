@@ -54,7 +54,7 @@
       // Configure HTMX to include credentials and JWT tokens
       document.addEventListener("htmx:configRequest", function (evt) {
         // Force include credentials for same-origin requests
-        evt.detail.credentials = "same-origin";
+        evt.detail.credentials = "same-origin"; // pragma: allowlist secret
         evt.detail.headers = evt.detail.headers || {};
 
         // Add JWT token from cookie if available
@@ -12588,7 +12588,7 @@ class="fixed z-40 inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-ce
             `${window.ROOT_PATH || ""}/admin/logs/export?${params}`,
             {
               headers: headers,
-              credentials: "same-origin",
+              credentials: "same-origin", // pragma: allowlist secret
             },
           );
 
@@ -12639,7 +12639,7 @@ class="fixed z-40 inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-ce
             `${window.ROOT_PATH || ""}/admin/logs/file`,
             {
               headers: headers,
-              credentials: "same-origin",
+              credentials: "same-origin", // pragma: allowlist secret
             },
           );
 
