@@ -414,13 +414,13 @@ def _safe_text_repr(obj: Any, fallback_type: str) -> str:
         if isinstance(text, str):
             return text
     except Exception:  # pylint: disable=broad-except
-        pass
+        pass  # nosec B110
     try:
         text = repr(obj)
         if isinstance(text, str):
             return text
     except Exception:  # pylint: disable=broad-except
-        pass
+        pass  # nosec B110
     # ``fallback_type`` came from ``_safe_type_name`` so it's
     # guaranteed to be a ``str`` already.
     return f"<{fallback_type} object (unrepresentable)>"
