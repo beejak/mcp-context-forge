@@ -1620,6 +1620,9 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     )
     await bootstrap_db()
 
+    # Alembic's fileConfig() resets the root logger; reinitialize to restore handlers/level.
+    await logging_service.initialize()
+
     # Initialize Redis client early (shared pool for all services)
     await get_redis_client()
 
