@@ -359,7 +359,7 @@ js-build:                        ## Install npm dependencies and build JS bundle
 	fi
 
 ## --- Primary servers ---------------------------------------------------------
-serve: js-build                  ## Run production server with Gunicorn + Uvicorn (default)
+serve: install js-build                  ## Run production server with Gunicorn + Uvicorn (default)
 	./run-gunicorn.sh
 
 serve-ssl: js-build certs        ## Run Gunicorn with TLS enabled
